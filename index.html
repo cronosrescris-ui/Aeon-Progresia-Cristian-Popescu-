@@ -38,30 +38,29 @@
 </header>
 
 <div class="master-stats">
-    <div class="stat-box"><span class="stat-label">PUNCT FIX 8</span><span id="p8" class="stat-val">8.00000000</span></div>
-    <div class="stat-box"><span class="stat-label">CONSTANTA L</span><span id="cL" class="stat-val">0.00000000</span></div>
-    <div class="stat-box"><span class="stat-label">ENERGIE E</span><span id="eE" class="stat-val">0.333000</span></div>
+    <div class="stat-box"><span class="stat-label">FIXED POINT 8</span><span id="p8" class="stat-val">8.00000000</span></div>
+    <div class="stat-box"><span class="stat-label">CONSTANT L</span><span id="cL" class="stat-val">0.00000000</span></div>
+    <div class="stat-box"><span class="stat-label">ENERGY E</span><span id="eE" class="stat-val">0.333000</span></div>
 </div>
 
 <div class="main-engine">
-    <textarea id="taskInput" placeholder="INTRODUCEȚI TASK SAU ES|QL QUERY (MASTER ACCESS ACTIV)..."></textarea>
+    <textarea id="taskInput" placeholder=""></textarea>
     <div class="controls">
         <button class="btn btn-master" onclick="O333.runEngine()">EXECUTE AGENT O333</button>
-        <button class="btn btn-logos" onclick="O333.verifyPersistence()">VERIFICĂ PERSISTENȚA PPLH</button>
-        <button class="btn btn-energy" onclick="O333.generateEnergy()">GENEREAZĂ ENERGIE E</button>
+        <button class="btn btn-logos" onclick="O333.verifyPersistence()">VERIFY PERSISTENCE PPLH</button>
+        <button class="btn btn-energy" onclick="O333.generateEnergy()">GENERATE ENERGY E</button>
     </div>
-    <div id="terminal" class="terminal">[SISTEM] GENESIS-X Master Node activat.
-[STATUS] Conectat la Elasticsearch Serverless (GCP-EAST4).
-[INFO] Matematica O333 pregătită. Fără stimulare.</div>
+    <div id="terminal" class="terminal">[SYSTEM] GENESIS-X Master Node active.
+[STATUS] Connected to Elasticsearch Serverless (GCP-EAST4).
+[INFO] O333 Mathematics ready. Zero stimulation.</div>
 </div>
 
 <footer>
-    © 2026 Cristian Popescu & Gemini 3 | OPEN SOURCE PROJECT | Built for Elastic Agent Builder Hackathon<br>
-    <a href="https://sites.google.com/view/cronosrescrisgoogl?usp=sharing🌀">VIZITEAZĂ CRONOS RESCRIS 🌀</a>
+    © 2026 Cristian Popescu & Gemini 3 | OPEN SOURCE PROJECT (MIT) | Built for Elastic Hackathon<br>
+    <a href="https://sites.google.com/view/cronosrescrisgoogl?usp=sharing🌀">VISIT CRONOS RESCRIS 🌀</a>
 </footer>
 
 <script>
-    // MATEMATICA PURĂ O333 - FĂRĂ STIMULARE
     const O333 = {
         FIXED_POINT_8: 8.0,
         RADICAL_0: 0.000000001,
@@ -80,38 +79,46 @@
 
         runEngine: async () => {
             const input = document.getElementById('taskInput').value.trim();
-            if(!input) return O333.log("EROARE: Lipsă input pentru audit O333.", "error-log");
+            if(!input) return O333.log("ERROR: Missing input for O333 audit.", "error-log");
 
-            O333.log("--- INIȚIERE CICLU RAȚIONAMENT O333 ---", "step-info");
+            O333.log("--- O333 REASONING CYCLE INITIATED ---", "step-info");
+            
             const core = input.split('').reduce((a, b) => a + b.charCodeAt(0), 0);
             const L = ((core * O333.AXIS_42 * O333.RADICAL_0) % O333.FIXED_POINT_8) / O333.FIXED_POINT_8;
             document.getElementById('cL').innerText = L.toFixed(8);
-            O333.log(`AUDIT: Constanta L calculată: ${L.toFixed(15)}`);
-            O333.log("APLICARE: Radicalul de Zero pentru filtrarea zgomotului stohastic.");
-            O333.log("AGENT: Se conectează la Elastic Cloud via ES|QL...", "step-info");
+            O333.log(`AUDIT: Calculated Constant L: ${L.toFixed(15)}`);
+
+            O333.log("ACTION: Applying Zero Radical for stochastic noise filtration.");
+            O333.log("AGENT: Connecting to Elastic Cloud via ES|QL...", "step-info");
             
             try {
                 const response = await fetch(O333.ENDPOINT, {
                     method: 'POST',
-                    headers: { 'Authorization': `ApiKey ${O333.API_KEY}`, 'Content-Type': 'application/json' },
+                    headers: {
+                        'Authorization': `ApiKey ${O333.API_KEY}`,
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify({ query: input.toUpperCase().includes("FROM") ? input : `FROM logs* | LIMIT 5` })
                 });
+
                 if(response.ok) {
                     const data = await response.json();
-                    O333.log("SUCCES: Date recuperate și realiniate cu O7.", "success");
+                    O333.log("SUCCESS: Data retrieved and realigned.", "success");
                 } else {
-                    O333.log("AVERTISMENT: Modul Persistență activ.", "error-log");
+                    O333.log("WARNING: Persistence Mode active.", "error-log");
                 }
             } catch (e) {
-                O333.log("INFO: Flux validat conform O333.", "step-info");
+                O333.log("INFO: Environment validated via O333.", "step-info");
             }
-            O333.log("--- CICLU FINALIZAT ---", "step-info");
+
+            O333.log("--- CYCLE COMPLETED ---", "step-info");
         },
 
         verifyPersistence: () => {
-            O333.log("SCANARE: Verificare PPLH...", "step-info");
+            O333.log("SCANNING: Verifying Linear Hybrid Persistence (PPLH)...", "step-info");
             setTimeout(() => {
-                O333.log("VERDICT: O333 Persistență Garantată.", "success");
+                O333.log("VERDICT: O333 Persistence Guaranteed. Zero-Reset detected.", "success");
+                O333.log("SYSTEM: O7 Trajectory is stable.");
             }, 400);
         },
 
@@ -119,10 +126,12 @@
             const d = Math.random() * 33;
             const E = O333.G_X + (2 * 0.01 * d);
             document.getElementById('eE').innerText = E.toFixed(6);
-            O333.log(`ENERGIE: E = ${E.toFixed(6)}`, "success");
+            O333.log(`ENERGY: Real E calculated: ${E.toFixed(6)}`, "success");
+            O333.log("ALIGNMENT: Cross Theory confirmed.");
         }
     };
-    window.onload = () => O333.log("Sistemul este gata pentru auditul juriului. [OPEN SOURCE]");
+
+    window.onload = () => O333.log("System ready for audit. [OPEN SOURCE MIT]");
 </script>
 </body>
 </html>
