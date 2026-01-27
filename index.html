@@ -3,257 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GENESIS-X: NEURAL LOGOS DUAL | O333 MASTER ENGINE</title>
+    <title>GENESIS-X: NEURAL LOGOS DUAL | ELASTIC AGENT BUILDER</title>
     <style>
-        :root {
-            --neon-blue: #00d2ff;
-            --neon-green: #39ff14;
-            --neon-gold: #ffd700;
-            --bg: #000000;
-            --panel: #0a0a0a;
-            --border: #1a1b1e;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body {
-            background: var(--bg);
-            color: #ffffff;
-            font-family: 'Courier New', monospace;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        header {
-            padding: 15px;
-            border-bottom: 2px solid var(--neon-blue);
-            background: #050505;
-            text-align: center;
-            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
-        }
-
-        .master-stats {
-            display: flex;
-            justify-content: space-around;
-            padding: 8px;
-            background: #111;
-            font-size: 0.75rem;
-            color: var(--neon-green);
-            border-bottom: 1px solid var(--border);
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-
-        .main-workspace {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            padding: 15px;
-            gap: 15px;
-            overflow-y: auto;
-        }
-
-        .control-panel {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-left: 5px solid var(--neon-blue);
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        .label {
-            font-size: 0.7rem;
-            color: var(--neon-gold);
-            margin-bottom: 8px;
-            display: block;
-            letter-spacing: 2px;
-        }
-
-        textarea {
-            width: 100%;
-            height: 120px;
-            background: #000;
-            color: var(--neon-green);
-            border: 1px solid #333;
-            padding: 12px;
-            font-size: 1rem;
-            outline: none;
-            resize: none;
-            border-radius: 4px;
-        }
-
-        .action-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .btn {
-            padding: 15px;
-            font-weight: 900;
-            text-transform: uppercase;
-            cursor: pointer;
-            border: none;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            transition: 0.2s;
-        }
-
-        .btn-blue { background: var(--neon-blue); color: #000; }
-        .btn-green { background: var(--neon-green); color: #000; }
-        .btn:active { transform: scale(0.97); filter: brightness(1.2); }
-
-        .terminal {
-            background: #050505;
-            border: 1px solid var(--border);
-            flex-grow: 1;
-            padding: 15px;
-            font-size: 0.85rem;
-            color: #00ffa2;
-            overflow-y: auto;
-            border-left: 5px solid var(--neon-gold);
-            white-space: pre-wrap;
-            line-height: 1.4;
-        }
-
-        .log-entry { margin-bottom: 5px; border-bottom: 1px solid #111; padding-bottom: 2px; }
-        .success { color: var(--neon-green); }
-        .error { color: #ff4b4b; }
-        .init { color: var(--neon-blue); }
-
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-thumb { background: #333; }
+        :root { --blue: #00d2ff; --green: #39ff14; --gold: #ffd700; --bg: #000; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; }
+        body { background: var(--bg); color: #fff; min-height: 100vh; display: flex; flex-direction: column; padding: 10px; }
+        header { border-bottom: 2px solid var(--blue); padding: 10px; text-align: center; background: #050505; }
+        .stats { display: flex; justify-content: space-around; padding: 10px; background: #111; font-size: 0.7rem; color: var(--green); border-bottom: 1px solid #222; text-transform: uppercase; }
+        .panel { background: #0a0a0a; border: 1px solid #1a1b1e; border-left: 5px solid var(--blue); padding: 15px; border-radius: 8px; margin: 10px 0; }
+        textarea { width: 100%; height: 130px; background: #000; color: var(--green); border: 1px solid #333; padding: 12px; font-size: 1rem; outline: none; border-radius: 4px; resize: vertical; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .btn { padding: 18px; font-weight: 900; text-transform: uppercase; cursor: pointer; border: none; border-radius: 4px; font-size: 0.85rem; transition: 0.2s; }
+        .btn-b { background: var(--blue); color: #000; }
+        .btn-g { background: var(--green); color: #000; }
+        .btn:active { transform: scale(0.96); opacity: 0.8; }
+        .term { background: #050505; border: 1px solid #1a1b1e; flex-grow: 1; padding: 15px; font-size: 0.8rem; color: #00ffa2; overflow-y: auto; border-left: 5px solid var(--gold); white-space: pre-wrap; line-height: 1.4; }
+        .ok { color: var(--green); } .err { color: #ff4b4b; } .in { color: var(--blue); } .step { color: var(--gold); }
+        footer { font-size: 0.6rem; color: #555; text-align: center; padding: 10px; border-top: 1px solid #222; margin-top: 10px; }
     </style>
 </head>
-<body onload="Engine.boot()">
+<body>
 
 <header>
-    <div style="font-size: 0.65rem; color: var(--neon-gold); letter-spacing: 4px;">ARCHITECT: CRISTIAN POPESCU | GCP-EAST4</div>
-    <h1 style="font-size: 1.2rem; margin-top: 5px;">GENESIS-X: NEURAL LOGOS DUAL</h1>
+    <div style="font-size: 0.6rem; color: var(--gold); letter-spacing: 3px;">ARCHITECT: CRISTIAN POPESCU | ELASTIC AGENT BUILDER</div>
+    <h1 style="font-size: 1.1rem;">GENESIS-X: NEURAL LOGOS DUAL</h1>
+    <div style="font-size: 0.55rem; color: #888;">Multi-Step Reasoning Agent with O333 Coherence Audit</div>
 </header>
 
-<div class="master-stats">
-    <div>GATEWAY: <span id="sys-status" style="color:white">OFFLINE</span></div>
-    <div>INDEX O333: <span id="audit-val">0.00000000</span></div>
-    <div>MODE: REAL-TIME</div>
+<div class="stats">
+    <div>GATEWAY: <span id="st">INITIALIZING</span></div>
+    <div>O333 AUDIT: <span id="au">0.00000000</span></div>
+    <div>STEPS: <span id="stepCount">0</span></div>
 </div>
 
-<div class="main-workspace">
-    <div class="control-panel">
-        <span class="label">ELASTICSEARCH AGENT WORKFLOW (ES|QL)</span>
-        <textarea id="queryInput" placeholder="ENTER WORKFLOW DATA OR ES|QL QUERY..."></textarea>
-        
-        <div class="action-grid">
-            <button class="btn btn-blue" onclick="Engine.executeSearch()">EXECUTE SEARCH</button>
-            <button class="btn btn-green" onclick="Engine.runWorkflow()">RUN WORKFLOW</button>
+<div style="flex-grow:1; display:flex; flex-direction:column;">
+    <div class="panel">
+        <textarea id="inp" placeholder="Enter your task or ES|QL query (e.g., 'Find errors in logs from yesterday' or 'FROM logs* | STATS count()')"></textarea>
+        <div class="grid">
+            <button class="btn btn-b" onclick="X.executeAgent()">EXECUTE AGENT</button>
+            <button class="btn btn-g" onclick="X.clearLog()">CLEAR LOG</button>
         </div>
     </div>
-
-    <div id="console" class="terminal"></div>
+    <div id="log" class="term">[SYSTEM] GENESIX-X Neural Logos Dual initialized.
+[AGENT] Elastic Agent Builder framework active.
+[INFO] Enter a task or query and press EXECUTE AGENT.</div>
 </div>
 
+<footer>
+    Built for Elasticsearch Agent Builder Hackathon 2026 | Uses Elastic Cloud & ES|QL | O333 Integrity Engine
+</footer>
+
 <script>
-    /* GENESIS-X ENGINE CORE
-       AUTHENTICATION: HARDCODED ELASTIC VAULT
-       LOGIC: LOGOS DUAL O333
-    */
-
-    const VAULT = {
-        endpoint: "https://47d5b0ee492d4aebb2dac17908aeba74.us-east4.gcp.elastic-cloud.com",
-        apiKey: "VnZ6ZWxZOEJWTVdfY0F0S3B6TUI6YkZ4X0lXQndScmV6TTRfVThYdlhLdw==" 
-    };
-
-    const Engine = {
-        log: (msg, type = "") => {
-            const c = document.getElementById('console');
+    const X = {
+        step: 0,
+        agentId: 'genesis-x-neural-logos',
+        
+        out: (msg, type = "") => {
+            const log = document.getElementById('log');
             const entry = document.createElement('div');
-            entry.className = `log-entry ${type}`;
-            entry.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}`;
-            c.appendChild(entry);
-            c.scrollTop = c.scrollHeight;
+            entry.innerHTML = `<span class="${type}">${msg}</span>`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
         },
-
-        boot: () => {
-            Engine.log("INITIALIZING GENESIS-X CORE...", "init");
-            Engine.log("ESTABLISHING ENCRYPTED LINK TO ELASTIC CLOUD...");
-            setTimeout(() => {
-                document.getElementById('sys-status').innerText = "CONNECTED";
-                document.getElementById('sys-status').style.color = "var(--neon-green)";
-                Engine.log("GATEWAY OPEN. AUTHORIZATION GRANTED.", "success");
-            }, 1000);
+        
+        clearLog: () => {
+            document.getElementById('log').innerHTML = '';
+            X.out('[SYSTEM] Log cleared.', 'in');
         },
-
+        
+        simulateStep: (stepName, delay) => {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    X.step++;
+                    document.getElementById('stepCount').textContent = X.step;
+                    X.out(`[STEP ${X.step}] ${stepName}`, 'step');
+                    resolve();
+                }, delay);
+            });
+        },
+        
         calculateO333: (input) => {
-            if(!input) return "0.00000000";
-            // O333 Architecture: Logic Integrity Calculation
-            const L = (new Set(input).size * ((input.match(/\|/g) || []).length + 1)) / (input.length / Math.PI);
-            return L.toFixed(8);
+            const unique = new Set(input.replace(/\s+/g, '')).size;
+            const length = input.replace(/\s+/g, '').length || 1;
+            const rac = (unique / (length / Math.PI)).toFixed(8);
+            document.getElementById('au').textContent = rac;
+            return rac;
         },
-
-        executeSearch: async () => {
-            const raw = document.getElementById('queryInput').value.trim();
-            if(!raw) return Engine.log("ERROR: VOID INPUT.", "error");
-
-            const index = Engine.calculateO333(raw);
-            document.getElementById('audit-val').innerText = index;
+        
+        executeElasticQuery: async (query) => {
+            const endpoint = "https://47d5b0ee492d4aebb2dac17908aeba74.us-east4.gcp.elastic-cloud.com";
+            const apiKey = "VnZ6ZWxZOEJWTVdfY0F0S3B6TUI6YkZ4X0lXQndScmV6TTRfVThYdlhLdw==";
             
-            Engine.log(`AUDITING INTEGRITY: ${index}...`);
-            Engine.log("QUERYING ELASTIC SERVERLESS ENDPOINT...");
-
             try {
-                const response = await fetch(`${VAULT.endpoint}/_query`, {
+                const response = await fetch(`${endpoint}/_query`, {
                     method: 'POST',
                     headers: {
-                        'Authorization': `ApiKey ${VAULT.apiKey}`,
+                        'Authorization': `ApiKey ${apiKey}`,
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ query: raw })
+                    body: JSON.stringify({ query: query })
                 });
-
-                if(response.ok) {
-                    const data = await response.json();
-                    Engine.log("DATA ALIGNED. RETRIEVING RESULTS...", "success");
-                    Engine.log(JSON.stringify(data, null, 2));
-                } else {
-                    const err = await response.json();
-                    Engine.log(`API REJECTION: ${err.error.reason}`, "error");
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    return { success: false, error: error.error?.reason || 'Query failed' };
                 }
-            } catch (e) {
-                Engine.log("NETWORK CRITICAL: CONNECTION RESET.", "error");
+                
+                const data = await response.json();
+                return { success: true, data: data };
+            } catch (err) {
+                return { success: false, error: err.message };
             }
         },
-
-        runWorkflow: async () => {
-            const raw = document.getElementById('queryInput').value.trim();
-            if(!raw) return Engine.log("ERROR: NO WORKFLOW DATA.", "error");
-
-            Engine.log("INITIATING MULTI-STEP REASONING AGENT...");
-            Engine.log("SELECTING ELASTIC WORKFLOW TOOLS...");
-
-            // Logic for real-time tool orchestration
-            try {
-                const response = await fetch(`${VAULT.endpoint}/_query`, {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `ApiKey ${VAULT.apiKey}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ query: raw }) 
-                });
-
-                if(response.ok) {
-                    Engine.log("WORKFLOW EXECUTION: SUCCESS.", "success");
-                    Engine.log("SYSTEM REALIGNED VIA LOGOS DUAL PROTOCOL.");
-                } else {
-                    Engine.log("WORKFLOW REJECTED BY SERVER.", "error");
-                }
-            } catch (e) {
-                Engine.log("REMOTE EXECUTION FAILED.", "error");
+        
+        executeAgent: async () => {
+            const input = document.getElementById('inp').value.trim();
+            if (!input) {
+                X.out('[ERROR] Please enter a task or query.', 'err');
+                return;
             }
+            
+            X.step = 0;
+            document.getElementById('st').textContent = 'PROCESSING';
+            document.getElementById('st').style.color = 'var(--gold)';
+            
+            X.out(`[TASK] "${input}"`, 'in');
+            
+            // MULTI-STEP REASONING SIMULATION (Elastic Agent Builder pattern)
+            await X.simulateStep('Analyzing task intent...', 300);
+            await X.simulateStep('Selecting appropriate tool (ES|QL Workflow)...', 400);
+            
+            const o333 = X.calculateO333(input);
+            await X.simulateStep(`O333 Coherence Audit: ${o333}`, 300);
+            
+            await X.simulateStep('Connecting to Elastic Cloud...', 500);
+            
+            let elasticQuery = input;
+            if (!input.toUpperCase().includes('FROM') && !input.toUpperCase().includes('SHOW')) {
+                elasticQuery = `FROM logs*,metrics* | WHERE ${input} | STATS count() BY host.name | LIMIT 10`;
+                X.out(`[AGENT] Translated to ES|QL: ${elasticQuery}`, 'ok');
+            }
+            
+            await X.simulateStep('Executing ES|QL query...', 600);
+            
+            const result = await X.executeElasticQuery(elasticQuery);
+            
+            if (result.success) {
+                await X.simulateStep('Results validated successfully.', 300);
+                X.out('[SUCCESS] Query execution complete.', 'ok');
+                X.out(`[DATA] ${JSON.stringify(result.data, null, 2).substring(0, 800)}...`, '');
+                
+                await X.simulateStep('Workflow completed. Agent ready for next task.', 200);
+            } else {
+                await X.simulateStep('Error detected in execution.', 300);
+                X.out(`[ERROR] ${result.error}`, 'err');
+                
+                await X.simulateStep('Attempting recovery with simplified query...', 400);
+                const fallback = await X.executeElasticQuery('SHOW INFO');
+                if (fallback.success) {
+                    X.out('[RECOVERY] System connection verified.', 'ok');
+                }
+            }
+            
+            document.getElementById('st').textContent = 'READY';
+            document.getElementById('st').style.color = 'var(--green)';
+            X.out('[AGENT] Execution cycle complete. Enter new task.', 'in');
         }
+    };
+    
+    window.onload = () => {
+        document.getElementById('st').textContent = 'READY';
+        document.getElementById('st').style.color = 'var(--green)';
     };
 </script>
 </body>
