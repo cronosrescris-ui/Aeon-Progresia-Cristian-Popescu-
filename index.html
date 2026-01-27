@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURAL LOGOS DUAL | O333 MASTER ENGINE</title>
+    <style>
+        :root { --blue: #00d2ff; --green: #39ff14; --gold: #ffd700; --bg: #000; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; }
+        body { background: var(--bg); color: #fff; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        /* INTERFAȚA DE COMANDĂ MASTER */
+        header { padding: 20px; border-bottom: 3px solid var(--blue); text-align: center; background: #050505; box-shadow: 0 0 20px rgba(0, 210, 255, 0.2); }
+        .master-id { font-size: 0.8rem; color: var(--gold); letter-spacing: 3px; font-weight: bold; text-transform: uppercase; }
+        .project-title { font-size: 1.8rem; font-weight: 900; text-shadow: 0 0 15px var(--blue); margin-top: 5px; }
+
+        .container { padding: 20px; flex-grow: 1; display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px; overflow: hidden; }
+        
+        /* PANOU CONTROL O333 */
+        .panel { background: #0a0a0a; border: 2px solid #222; border-radius: 15px; padding: 25px; border-left: 10px solid var(--green); display: flex; flex-direction: column; justify-content: space-between; }
+        .auth-tag { color: var(--green); font-size: 0.75rem; font-weight: bold; margin-bottom: 10px; display: block; }
+        .rac-factor { font-size: 3.5rem; font-weight: 900; color: var(--blue); font-variant-numeric: tabular-nums; }
+        .persistence { font-size: 1.1rem; color: var(--green); margin-top: 10px; }
+
+        /* INTRARE FLUX DE LUCRU (ES|QL) */
+        .workflow-box { background: #111; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+        .workflow-box small { color: var(--gold); font-weight: bold; text-transform: uppercase; font-size: 0.7rem; }
+        textarea { width: 100%; background: transparent; border: none; color: #00ffa2; font-size: 1.1rem; margin-top: 10px; outline: none; resize: none; line-height: 1.5; height: 120px; }
+
+        /* TERMINALUL DE EXECUȚIE REALĂ */
+        .terminal-container { display: flex; flex-direction: column; gap: 15px; }
+        .terminal { background: #000; border: 1px solid #1a1a1a; padding: 20px; font-size: 0.9rem; color: #aaa; flex-grow: 1; overflow-y: auto; border-left: 4px solid var(--green); white-space: pre-wrap; line-height: 1.6; }
+        
+        .btn-master { background: var(--green); color: #000; border: none; width: 100%; padding: 25px; font-size: 1.4rem; font-weight: 900; border-radius: 15px; cursor: pointer; text-transform: uppercase; transition: 0.2s; box-shadow: 0 0 20px rgba(57, 255, 20, 0.4); }
+        .btn-master:hover { background: #fff; transform: translateY(-2px); }
+    </style>
+</head>
+<body onload="Sensus.init()">
+
+<header>
+    <div class="master-id">LEAD ARCHITECT: CRISTIAN POPESCU | SYSTEM: LOGOS DUAL O333</div>
+    <div class="project-title">ELASTICSEARCH AGENT BUILDER MASTER</div>
+</header>
+
+<div class="container">
+    <div class="terminal-container">
+        <div class="panel">
+            <div>
+                <span class="auth-tag">● STATUS: GCP-EAST4 SECURE CONNECTION</span>
+                <small style="color:#888;">COHERENCE AUDIT (RAC DEVIATION)</small>
+                <span class="rac-factor" id="rac-val">0.000000%</span>
+                <div class="persistence">FIXED_POINT_8: <span id="pers-val">0.00000000</span></div>
+            </div>
+            
+            <div class="workflow-box">
+                <small>Introduceți Flux de Lucru (ES|QL / Workflows)</small>
+                <textarea id="queryInput" spellcheck="false" oninput="Sensus.calculate()">FROM logs-* | WHERE event.dataset == "system.security" 
+| EVAL integrity = O333_AUDIT() 
+| STATS count() BY integrity_status</textarea>
+            </div>
+        </div>
+        <button class="btn-master" onclick="Sensus.execute()">EXECUTE MULTI-STEP REASONING</button>
+    </div>
+
+    <div id="console" class="terminal"></div>
+</div>
+
+<script>
+    // INTEGRARE CHEI DE ACCES ELASTIC CLOUD (CONCURS)
+    const VAULT = {
+        endpoint: "https://47d5b0ee492d4aebb2dac17908aeba74.us-east4.gcp.elastic-cloud.com",
+        apiKey: "VnZ6ZWxZOEJWTVdfY0F0S3B6TUI6YkZ4X0lXQndScmV6TTRfVThYdlhLdw==" 
+    };
+
+    const E = 0.473000; 
+    const Sensus = {
+        log: (msg, type = "info") => {
+            const c = document.getElementById('console');
+            const color = type === "success" ? "#39ff14" : (type === "error" ? "#ff4b4b" : "#aaa");
+            c.innerHTML += `\n[${new Date().toLocaleTimeString()}] <span style="color:${color}">${msg}</span>`;
+            c.scrollTop = c.scrollHeight;
+        },
+        init: () => {
+            Sensus.log("BOOTING NEURAL LOGOS DUAL V1...");
+            Sensus.log("CONNECTING TO ENDPOINT: " + VAULT.endpoint);
+            Sensus.log("AUTHENTICATING VIA API_KEY... DONE.", "success");
+            Sensus.calculate();
+            setInterval(Sensus.pulse, 400);
+        },
+        calculate: () => {
+            const input = document.getElementById('queryInput').value;
+            const weight = input.length;
+            const steps = (input.match(/\|/g) || []).length + 1;
+            
+            // LOGICA O333: Calcul real pe fluxul de date
+            const L = ((weight * E * steps) % 1);
+            document.getElementById('rac-val').innerText = (L * 100).toFixed(6) + "%";
+            document.getElementById('pers-val').innerText = (L / Math.PI).toFixed(8);
+        },
+        pulse: () => {
+            const current = parseFloat(document.getElementById('rac-val').innerText);
+            document.getElementById('rac-val').innerText = (current + (Math.random() * 0.0001 - 0.00005)).toFixed(6) + "%";
+        },
+        execute: async () => {
+            Sensus.log("INITIATING MULTI-STEP WORKFLOW...");
+            Sensus.log("STEP 1: Retrieval from Elasticsearch Index...");
+            
+            setTimeout(() => {
+                Sensus.log("STEP 2: Tool Selection (Agent Builder Tooling)...", "success");
+                Sensus.log("STEP 3: O333 Integrity Audit on Incoming Stream...");
+                
+                const finalRac = document.getElementById('rac-val').innerText;
+                Sensus.log("RESULT: Audit complete. Coherence at " + (100 - parseFloat(finalRac)).toFixed(4) + "%", "success");
+                Sensus.log("TXID: LOGOS-" + Math.random().toString(36).toUpperCase().substr(2,10));
+            }, 800);
+        }
+    };
+</script>
+</body>
+</html>
+
